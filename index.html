@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Baby Sashti Tarasri's 1st Birthday - Storybook</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #fce4ec;
+            --butterfly-gold: #ffd700;
+            --lavender: #f3e5f5;
+            --deep-purple: #4a148c;
+            --accent-pink: #ff1493;
+            --page-bg: #ffffff;
+            --neon-glow: #ff80ab;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; touch-action: manipulation; }
+
+        body {
+            background: linear-gradient(135deg, #f8bbd0 0%, #e1bee7 100%);
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 2000px;
+        }
+
+        /* Custom Butterfly Cursor */
+        #custom-cursor {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            display: none;
+        }
+
+        @media (pointer: fine) {
+            body { cursor: none; }
+            #custom-cursor { display: block; }
+        }
+
+        .cursor-butterfly {
+            width: 100%;
+            height: 100%;
+            fill: var(--accent-pink);
+            filter: drop-shadow(0 0 8px var(--accent-pink));
+        }
+
+        .neon-text {
+            color: #fff !important;
+            text-shadow: 0 0 7px #fff, 0 0 10px #fff, 0 0 21px #fff, 0 0 42px var(--neon-glow), 0 0 82px var(--neon-glow);
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow: 0 0 4px #fff, 0 0 11px #fff, 0 0 19px #fff, 0 0 40px var(--neon-glow), 0 0 80px var(--neon-glow);
+            }
+            20%, 24%, 55% { text-shadow: none; }
+        }
+
+        .book-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .book-container {
+            width: 400px;
+            height: 550px;
+            position: relative;
+            z-index: 10;
+            /* Removed transition for transform to prevent shifting while flipping */
+            transform-style: preserve-3d;
+        }
+
+        /* Fixed positioning: Removed the translateX(-50%) shift to keep it stationary */
+        .book-container.open {
+            transform: none;
+        }
+
+        .book {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .page {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: left;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+            cursor: pointer;
+            border-radius: 5px 20px 20px 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Z-index management for 5 pages */
+        #p1 { z-index: 5; }
+        #p2 { z-index: 4; }
+        #p3 { z-index: 3; }
+        #p4 { z-index: 2; }
+        #p5 { z-index: 1; }
+
+        .front, .back {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+            background: var(--page-bg);
+            border: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+            background-image: url('fairy.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .back {
+            transform: rotateY(180deg);
+            background: #fff9fb;
+            background-image: none;
+        }
+
+        #p1 .front {
+            background: linear-gradient(45deg, #ff4081, #7b1fa2);
+            color: white;
+            border-left: 10px solid rgba(0,0,0,0.2);
+        }
+
+        .flipped {
+            transform: rotateY(-180deg);
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.8rem; margin: 10px 0; color: #2c003e; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 1.1rem; text-transform: uppercase; color: #ad1457; letter-spacing: 1.5px; font-weight: 700; }
+        p { font-size: 0.95rem; color: #333; line-height: 1.5; font-weight: 500; }
+
+        .one-badge {
+            width: 90px;
+            height: 90px;
+            background: var(--butterfly-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 45px;
+            color: white;
+            margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            border: 4px solid white;
+        }
+
+        .butterfly-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .butterfly {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            transform-style: preserve-3d;
+        }
+
+        .wing {
+            position: absolute;
+            width: 15px;
+            height: 25px;
+            border-radius: 50% 50% 0 50%;
+            background: rgba(255, 20, 147, 0.6);
+            transform-origin: right center;
+            animation: flap 0.2s infinite alternate ease-in-out;
+        }
+
+        .right-wing {
+            left: 15px;
+            border-radius: 50% 50% 50% 0;
+            transform-origin: left center;
+            animation-name: flap-right;
+        }
+
+        @keyframes flap { from { transform: rotateY(0deg); } to { transform: rotateY(70deg); } }
+        @keyframes flap-right { from { transform: rotateY(0deg); } to { transform: rotateY(-70deg); } }
+
+        .btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .btn-map { background: #1a73e8; color: white; }
+        .btn-rsvp { background: #ff1493; color: white; box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4); }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            border: 2px solid #ff1493;
+        }
+
+        @media (max-width: 800px) {
+            .book-container {
+                width: 60vw; 
+                height: 60vh;
+                min-width: 220px;
+                max-height: 480px;
+            }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 0.85rem; }
+            p { font-size: 0.75rem; }
+            .one-badge { width: 65px; height: 65px; font-size: 30px; }
+            .front, .back { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="custom-cursor">
+        <svg class="cursor-butterfly" viewBox="0 0 50 50">
+            <path d="M25,25 C25,25 10,10 5,20 C0,30 20,35 25,25 Z M25,25 C25,25 40,10 45,20 C50,30 30,35 25,25 Z" />
+        </svg>
+    </div>
+
+    <div class="butterfly-container" id="butterfly-bg"></div>
+
+    <audio id="bg-music" loop>
+        <source src="lullaby.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-toggle" onclick="toggleMusic(event)" id="music-btn">
+        <span style="font-size: 20px; color: #ff1493;" id="music-status">♪</span>
+    </div>
+
+    <div class="book-wrapper">
+        <div class="book-container" id="bookContainer">
+            <div class="book">
+                <!-- Page 1: Cover -->
+                <div class="page" id="p1" onclick="flipPage(1)">
+                    <div class="front">
+                        <div class="one-badge">1</div>
+                        <h2 style="color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Our Butterfly is turning</h2>
+                        <h1 class="neon-text">One!</h1>
+                        <p style="color: #eee;">Join us for a day of wonder and flight</p>
+                        <div style="position: absolute; bottom: 20px; font-weight: bold; color: #fff;">Tap to Open 🦋</div>
+                    </div>
+                    <div class="back"></div>
+                </div>
+
+                <!-- Page 2: Introduction -->
+                <div class="page" id="p2" onclick="flipPage(2)">
+                    <div class="front">
+                        <h1 style="color: #7b1fa2;">Baby Sashti Tarasri </h1>
+                        <p><strong>Year ago, a tiny miracle landed in our hearts. We've watched her grow and spread her wings, and now it's time to celebrate!</strong></p>
+                        <hi style="font-weight: bold;">"A gift from the heavens to Balakumaran and Daisy, our brightest star is turning one today!"</hi>
+                        <div style="margin-top: 20px; font-size: 1.2rem;font-weight: bold;">🌸</div>
+                    </div>
+                    <div class="back"></div>
+                </div>
+
+                <!-- Page 3: When & Where -->
+                <div class="page" id="p3" onclick="flipPage(3)">
+                    <div class="front">
+                        <h2>When & Where</h2>
+                        <div style="margin: 20px 0;">
+                            <p><strong>Thursday, Feb 5th</strong></p>
+                            <p><strong>6:00 PM onwards</strong></p>
+                        </div>
+                        <div style="margin: 20px 0;">
+                            <p style="font-weight: 900;">VENUE :</p>
+                            <p><strong>DKC Mahal, Veppambaattu, Tamil Nadu 602024.</strong></p>
+                        </div>
+                        <a href="https://www.google.com/maps/place/DKC+Mahal/@13.1254457,79.9990927,17z/data=!3m1!4b1!4m6!3m5!1s0x3a528f2f0c990af3:0x6b684dac9c73c7!8m2!3d13.1254457!4d79.9990927!16s%2Fg%2F11b7l9d9d2!17m2!4m1!1e3!18m1!1e1?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoKLDEwMDc5MjA3M0gBUAM%3D" class="btn btn-map" onclick="event.stopPropagation()">Get Directions</a>
+                    </div>
+                    <div class="back"></div>
+                </div>
+
+                <!-- Page 4: Schedule (Moved here) -->
+                <div class="page" id="p4" onclick="flipPage(4)">
+                    <div class="front">
+                        <h1 style="font-size: 2rem;">Party Schedule</h1>
+                        <ul style="list-style: none; padding: 0; margin-top: 20px; font-weight: 600;">
+                            <li style="margin: 15px 0; border-bottom: 1px dashed #fce4ec; padding-bottom: 5px;">🌸 4:00 PM - </li>
+                            <li style="margin: 15px 0; border-bottom: 1px dashed #fce4ec; padding-bottom: 5px;">🎂 5:00 PM - </li>
+                            <li style="margin: 15px 0;">🎈 6:00 PM - </li>
+                        </ul>
+                        <div style="margin-top: 20px; font-size: 1.5rem;">✨</div>
+                    </div>
+                    <div class="back"></div>
+                </div>
+
+                <!-- Page 5: RSVP + Closing -->
+                <div class="page" id="p5" onclick="flipPage(5)">
+                    <div class="front">
+                        <h1 style="font-size: 1.8rem;">Join the flight?</h1>
+                        <p style= "color: #ad1457;font-weight: bold;font-style: italic;"> The first chapter is written in ribbons and gold, a more beautiful story has never been told. Join us to celebrate this milestone so grand, the loveliest birthday in all of the land."</p>
+                        <button class="btn btn-rsvp" id="rsvp-btn" onclick="celebrate(event)">I'll Be There! ✨</button>
+                        
+                        <div style="margin-top: 30px;">
+                            <h2 style="font-size: 1.4rem; color: #4a148c; font-family: 'Dancing Script';">The End</h2>
+                            <p style="font-weight: bold; color: #ad1457;"></p>
+                            <div style="margin-top: 10px; font-size: 1.8rem;">🦋</div>
+                        </div>
+                    </div>
+                    <div class="back" style="background: #f3e5f5;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1, ease: "power1.out" });
+        });
+
+        const music = document.getElementById('bg-music');
+        let isPlaying = false;
+        function toggleMusic(e) {
+            if (e) e.stopPropagation();
+            if (isPlaying) {
+                music.pause();
+                document.getElementById('music-status').innerText = "♪";
+            } else {
+                music.play().catch(() => {});
+                document.getElementById('music-status').innerText = "♫";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        function flipPage(id) {
+            const page = document.getElementById('p' + id);
+            
+            page.classList.toggle('flipped');
+            
+            // Depth management for 5 pages
+            const totalPages = 5;
+            if (page.classList.contains('flipped')) {
+                setTimeout(() => { page.style.zIndex = id; }, 400);
+            } else {
+                setTimeout(() => {
+                    page.style.zIndex = (totalPages - id) + 1;
+                }, 400);
+            }
+            if(!isPlaying) toggleMusic();
+        }
+
+        function createButterfly() {
+            const b = document.createElement('div');
+            b.className = 'butterfly';
+            b.innerHTML = '<div class="wing"></div><div class="wing right-wing"></div>';
+            const startX = Math.random() * window.innerWidth;
+            const startY = Math.random() * window.innerHeight;
+            const size = 0.5 + Math.random();
+            b.style.left = startX + 'px';
+            b.style.top = startY + 'px';
+            b.style.transform = `scale(${size})`;
+            document.getElementById('butterfly-bg').appendChild(b);
+            animateButterfly(b);
+        }
+
+        function animateButterfly(el) {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            gsap.to(el, {
+                x: x - parseFloat(el.style.left),
+                y: y - parseFloat(el.style.top),
+                rotation: Math.random() * 360,
+                duration: 8 + Math.random() * 12,
+                ease: "sine.inOut",
+                onComplete: () => animateButterfly(el)
+            });
+        }
+
+        function celebrate(e) {
+            e.stopPropagation();
+            const btn = document.getElementById('rsvp-btn');
+            btn.innerHTML = "Confirmed! 🦋";
+            btn.style.background = "#4a148c";
+        }
+
+        window.onload = () => {
+            const count = window.innerWidth < 600 ? 8 : 15;
+            for(let i=0; i<count; i++) createButterfly();
+        };
+    </script>
+</body>
+</html>
